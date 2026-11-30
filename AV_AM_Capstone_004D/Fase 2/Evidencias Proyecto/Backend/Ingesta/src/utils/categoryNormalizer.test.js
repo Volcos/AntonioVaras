@@ -16,16 +16,19 @@ test('resuelve categorías desde clasificaciones y campos directos', () => {
   }), 1);
   assert.equal(resolverIdTipoEvento({
     segmento: 'Arts & Theatre'
-  }), 2);
+  }), 3);
+  assert.equal(resolverIdTipoEvento({
+    categoria: 'Deportes'
+  }), 4);
   assert.equal(resolverIdTipoEvento({
     categoria: 'Familia'
-  }), 4);
+  }), 5);
 });
 
 test('infiere categoría desde el nombre y usa Especiales como fallback', () => {
   assert.equal(resolverIdTipoEvento({ nombre: 'Festival de verano' }), 1);
-  assert.equal(resolverIdTipoEvento({ nombre: 'Stand Up Nacional' }), 2);
-  assert.equal(resolverIdTipoEvento({ nombre: 'Copa regional' }), 3);
-  assert.equal(resolverIdTipoEvento({ nombre: 'Circo infantil' }), 4);
+  assert.equal(resolverIdTipoEvento({ nombre: 'Stand Up Nacional' }), 3);
+  assert.equal(resolverIdTipoEvento({ nombre: 'Copa regional' }), 4);
+  assert.equal(resolverIdTipoEvento({ nombre: 'Circo infantil' }), 5);
   assert.equal(resolverIdTipoEvento({ nombre: 'Encuentro sin categoría' }), 6);
 });

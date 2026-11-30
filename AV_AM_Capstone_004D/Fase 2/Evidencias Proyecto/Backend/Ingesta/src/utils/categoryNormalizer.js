@@ -9,31 +9,31 @@ export const MAPA_CATEGORIAS = {
   rock: 1,
   pop: 1,
   urbano: 1,
-  teatro: 2,
-  theatre: 2,
-  arts: 2,
-  'arts & theatre': 2,
-  comedia: 2,
-  'stand up': 2,
-  'stand-up': 2,
-  danza: 2,
-  musical: 2,
-  obra: 2,
-  deportes: 3,
-  sports: 3,
-  futbol: 3,
-  tenis: 3,
-  running: 3,
-  maraton: 3,
-  torneo: 3,
-  competencia: 3,
-  familia: 4,
-  family: 4,
-  infantil: 4,
-  circo: 4,
-  exposicion: 4,
-  ninos: 4,
-  museo: 4,
+  teatro: 3,
+  theatre: 3,
+  arts: 3,
+  'arts & theatre': 3,
+  comedia: 3,
+  'stand up': 3,
+  'stand-up': 3,
+  danza: 3,
+  musical: 3,
+  obra: 3,
+  deportes: 4,
+  sports: 4,
+  futbol: 4,
+  tenis: 4,
+  running: 4,
+  maraton: 4,
+  torneo: 4,
+  competencia: 4,
+  familia: 5,
+  family: 5,
+  infantil: 5,
+  circo: 5,
+  exposicion: 5,
+  ninos: 5,
+  museo: 5,
   especiales: 6,
   miscellaneous: 6,
   charlas: 6,
@@ -81,9 +81,9 @@ export function resolverIdTipoEvento(evento = {}) {
 
   const nombre = limpiarTexto(evento.nombre);
   if (/\b(concierto|concert|festival|fest|recital|rock|pop)\b/i.test(nombre)) return 1;
-  if (/\b(stand\s*up|obra|teatro|theatre|comedia|danza|musical)\b/i.test(nombre)) return 2;
-  if (/\b(torneo|copa|vs|deportes|futbol|tenis|running|maraton)\b/i.test(nombre)) return 3;
-  if (/\b(circo|infantil|familiar|familia|ninos|museo)\b/i.test(nombre)) return 4;
+  if (/\b(stand\s*up|obra|teatro|theatre|comedia|danza|musical)\b/i.test(nombre)) return 3;
+  if (/\b(torneo|copa|vs|deportes|futbol|tenis|running|maraton)\b/i.test(nombre)) return 4;
+  if (/\b(circo|infantil|familiar|familia|ninos|museo)\b/i.test(nombre)) return 5;
 
   return 6;
 }

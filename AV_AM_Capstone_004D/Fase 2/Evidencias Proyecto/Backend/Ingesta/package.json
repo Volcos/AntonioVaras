@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node src/sync.js",
-    "test": "node --test src/APIs/ticketmaster.test.js src/scrapers/puntoticket.test.js"
+    "test": "node --test src/APIs/ticketmaster.test.js src/scrapers/puntoticket.test.js src/utils/categoryNormalizer.test.js"
   },
   "keywords": [],
   "author": "",
