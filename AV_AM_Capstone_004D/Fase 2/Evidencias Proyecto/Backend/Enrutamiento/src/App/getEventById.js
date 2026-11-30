@@ -42,7 +42,7 @@ export default async function obtenerEventoPorId(fastify) {
               AND ef.id_externo = CONCAT('manual-', e.id_evento)
             LIMIT 1
           ) AS url_pagina_compra
-        FROM evento e
+        FROM public.v_eventos_estado e
         JOIN comuna c ON c.id_comuna = e.id_comuna
         JOIN tipo_evento te ON te.id_tipo_evento = e.id_tipo_evento
         WHERE e.id_evento = ${request.params.id};
@@ -51,7 +51,14 @@ export default async function obtenerEventoPorId(fastify) {
       if (!evento) {
         return reply.code(404).send({
           success: false,
-          message: 'No se encontró un evento con ese ID.'
+          message: 'Evento no encontrado o no disponible.'
+        });
+      }
+
+      if (evento.estado === 'cancelado') {
+        return reply.code(404).send({
+          success: false,
+          message: 'Evento no encontrado o no disponible.'
         });
       }
 

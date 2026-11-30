@@ -114,7 +114,7 @@ export default async function rutasNotificaciones(fastify, options = {}) {
                 await fastify.sql`
                     UPDATE public.registro_interes
                     SET recordatorio = FALSE,
-                        fecha_notificacion = NULL
+                            fecha_notificacion = NULL
                     WHERE id_usuario = ${id_usuario}
                       AND id_fecha = ${id_fecha};
                 `;
