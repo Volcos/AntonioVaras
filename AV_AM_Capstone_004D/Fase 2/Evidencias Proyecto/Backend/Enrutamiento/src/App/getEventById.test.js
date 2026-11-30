@@ -30,6 +30,7 @@ test('devuelve los datos editables del evento, sus fechas y la URL de compra', a
     nombre_tipo_evento: 'Música',
     latitud: -33.45,
     longitud: -70.66,
+    estado: 'programado',
     organizador: 'Productora',
     fechas: [{
       id_fecha: 100,
@@ -49,7 +50,8 @@ test('devuelve los datos editables del evento, sus fechas y la URL de compra', a
 
     assert.equal(response.statusCode, 200);
     assert.deepEqual(response.json(), { success: true, data: evento });
-    assert.match(consultas[0].consulta, /FROM evento e/);
+    assert.match(consultas[0].consulta, /FROM public\.v_eventos_estado e/);
+    assert.equal(response.json().data.estado, 'programado');
     assert.match(consultas[0].consulta, /FROM fecha_evento fe/);
     assert.match(consultas[0].consulta, /url_pagina_compra/);
     assert.equal(consultas[0].valores[0], '42');
@@ -69,6 +71,27 @@ test('responde 404 si no existe el evento', async () => {
 
     assert.equal(response.statusCode, 404);
     assert.equal(response.json().success, false);
+  } finally {
+    await app.close();
+  }
+});
+
+test('responde 404 si el evento está cancelado', async () => {
+  const { app } = await crearServidor({
+    eventos: [{ id_evento: 42, estado: 'cancelado' }]
+  });
+
+  try {
+    const response = await app.inject({
+      method: 'GET',
+      url: '/eventos/42'
+    });
+
+    assert.equal(response.statusCode, 404);
+    assert.deepEqual(response.json(), {
+      success: false,
+      message: 'Evento no encontrado o no disponible.'
+    });
   } finally {
     await app.close();
   }
