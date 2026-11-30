@@ -25,6 +25,7 @@ export default async function rutasNotificaciones(fastify, options = {}) {
             });
         }
 
+        
         try {
             await fastify.sql`
                 INSERT INTO public.usuario_dispositivo (id_usuario, fcm_token, plataforma)
