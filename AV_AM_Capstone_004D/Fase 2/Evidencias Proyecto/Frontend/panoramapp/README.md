@@ -78,7 +78,29 @@ flutter build apk --release
   - Ajustado a la **Ley N.º 21.855 de Protección de Datos Personales de Chile** y estándares internacionales (GDPR).
   - Incluye ventanas modales con información detallada sobre el tratamiento de datos y derechos **ARCO** (Acceso, Rectificación, Cancelación y Oposición).
 
-##  Arquitectura
+##  Arquitectura del Sistema (Arquitectura de 3 Capas)
 
-Este frontend está diseñado para consumir APIs orquestadas mediante microservicios.
-La lógica de conexión a las APIs se encuentra centralizada en el directorio `lib/service/`, de forma que cada scraper (ej. Ticketmaster) tenga su propio archivo de servicio aislado antes de ser unificado por el archivo `web_service.dart`.
+El proyecto está diseñado bajo una **Arquitectura de 3 Capas** respaldada por microservicios en la nube (Google Cloud Run), sincronización espacial y cliente móvil en Flutter:
+
+### 1. Capa de Presentación (`lib/views/` - Flutter)
+- **Módulo HTTP**: Conexión cliente con los servicios backend de la API.
+- **State Management**: Gestión reactiva de estado (ValueNotifier y controladores locales).
+- **Flutter Map (MapLibre)**: Visualización cartográfica interactiva, marcadores geolocalizados y renderizado de áreas de proximidad.
+
+### 2. Capa de Negocio (`lib/service/` & Backend Cloud Run)
+Dividida en servicios móviles y componentes backend desplegados en Google Cloud Run:
+- **Cloud Run (Node.js + Fastify)**:
+  - *Módulo de Enrutamiento*: Gestión de endpoints REST para autenticación y eventos.
+  - *Módulo de Eventos*: Lógica de negocio y procesamiento de solicitudes CRUD.
+- **Cloud Run Job (Node.js)**:
+  - *Orquestador de tareas*: Automatización de procesos en segundo plano.
+  - *Extracción*: Scrapers basados en Playwright y Clientes HTTP para recolección de eventos externos.
+  - *Tratamiento de datos*: Normalización, limpieza y enriquecimiento de la información de eventos.
+
+### 3. Capa de Datos
+- **PostgreSQL + PostGIS**: Base de datos relacional y espacial optimizada para consultas geográficas (almacenamiento de coordenadas, comunas y gestión geoespacial de eventos).
+
+### 4. Fuentes Externas
+- **Cloud Scheduler**: Planificador de tareas para ejecución periódica de scrapers y sincronización.
+- **APIs & Páginas Web**: Fuentes externas de extracción de eventos.
+- **API Geodificación (OpenStreetMap / Nominatim)**: Servicio de geocodificación inversa y búsqueda de direcciones geográficas.
