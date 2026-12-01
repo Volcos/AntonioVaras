@@ -4,7 +4,7 @@ Aplicación móvil desarrollada en Flutter para la visualización y gestión de 
 
 ##  Requisitos Previos
 
-Para poder ejecutar y compilar este proyecto en otro ordenador, necesitas instalar las siguientes herramientas:
+Para poder ejecutar y compilar este proyecto en otro ordenador, necesitas instalar y configurar las siguientes herramientas:
 
 1. **Flutter SDK**: [Descargar e instalar Flutter](https://docs.flutter.dev/get-started/install)
    *Nota: El lenguaje Dart viene incluido automáticamente con la instalación de Flutter.*
@@ -13,20 +13,29 @@ Para poder ejecutar y compilar este proyecto en otro ordenador, necesitas instal
 
 ##  Configuración del Entorno (Paso a Paso)
 
-### 1. Clonar el repositorio
+### 1. Configurar Variables de Entorno y SDK
+1. **Variables de entorno del PC**: Añade la ruta de la carpeta `bin` de Flutter a las variables de entorno del sistema (`PATH`) para que el comando `flutter` esté disponible en cualquier terminal.
+2. **Configurar Flutter en Android Studio**:
+   - Abre **Android Studio**.
+   - Ve a **Settings / Preferences** (Configuración).
+   - Dirígete a **Languages & Frameworks** (Lenguajes y Frameworks) > **Flutter**.
+   - En el campo **Flutter SDK path**, selecciona o ingresa la ruta absoluta donde tienes instalado Flutter en tu PC (ej. `C:\src\flutter` o la ruta correspondiente).
+   - Haz clic en **Apply** y **OK**.
+
+### 2. Clonar el repositorio
 Abre tu terminal y ejecuta:
 ```bash
-git clone <URL_DE_TU_REPOSITORIO>
+git clone https://github.com/Volcos/AntonioVaras.git
 cd panoramapp
 ```
 
-### 2. Instalar las dependencias
+### 3. Instalar las dependencias
 Desde la raíz del proyecto, descarga todas las librerías necesarias con el manejador de paquetes de Flutter:
 ```bash
 flutter pub get
 ```
 
-### 3. Configurar el Emulador (Android Studio)
+### 4. Configurar el Emulador (Android Studio)
 1. Abre **Android Studio**.
 2. Dirígete a **Device Manager** (Tools > Device Manager o el ícono de móvil en la barra superior).
 3. Haz clic en **Create Virtual Device** (Crear Dispositivo Virtual).
