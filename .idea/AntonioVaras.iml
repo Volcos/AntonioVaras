@@ -3,9 +3,9 @@
   <component name="NewModuleRootManager" inherit-compiler-output="true">
     <exclude-output />
     <content url="file://$MODULE_DIR$">
-      <excludeFolder url="file://$MODULE_DIR$/AV_AM_Capstone_004D/Fase 2/Evidencias Proyecto/Frontend/panoramapp/.dart_tool" />
-      <excludeFolder url="file://$MODULE_DIR$/AV_AM_Capstone_004D/Fase 2/Evidencias Proyecto/Frontend/panoramapp/.pub" />
-      <excludeFolder url="file://$MODULE_DIR$/AV_AM_Capstone_004D/Fase 2/Evidencias Proyecto/Frontend/panoramapp/build" />
+      <excludeFolder url="file://$MODULE_DIR$/AV_AM_Capstone_004D/Fase 2/Evidencias Proyecto/Evidencias de sistema Aplicación/Capa Presentación/panoramapp/.dart_tool" />
+      <excludeFolder url="file://$MODULE_DIR$/AV_AM_Capstone_004D/Fase 2/Evidencias Proyecto/Evidencias de sistema Aplicación/Capa Presentación/panoramapp/.pub" />
+      <excludeFolder url="file://$MODULE_DIR$/AV_AM_Capstone_004D/Fase 2/Evidencias Proyecto/Evidencias de sistema Aplicación/Capa Presentación/panoramapp/build" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
